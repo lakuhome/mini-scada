@@ -1,3 +1,5 @@
+from math import isfinite
+
 from .models import Tag
 
 
@@ -14,8 +16,8 @@ class DeadbandFilter:
     """
 
     def __init__(self, threshold: float):
-        if threshold < 0:
-            raise ValueError("threshold must be >= 0")
+        if threshold < 0 or not isfinite(threshold):
+            raise ValueError("threshold must be finite and >= 0")
         self.threshold = threshold
         self._last_values: dict[str, tuple[float, str]] = {}
 
