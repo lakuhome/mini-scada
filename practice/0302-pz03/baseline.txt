@@ -1,0 +1,9 @@
+$ python practice/0302-pz03/analyze.py --version
+deadband-ast 1.0
+$ python practice/0302-pz03/analyze.py
+src/core/deadband.py:16: DB001 expected finite and nonnegative threshold guard before storing filter state
+analysis_exit=1
+
+Code under analysis: 2a3a260, src/core/deadband.py.
+Reproduction with threshold NaN and two GOOD samples of the same tag, 20 and 35:
+[True, False]
