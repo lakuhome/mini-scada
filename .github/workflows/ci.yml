@@ -2,12 +2,25 @@ name: CI Pipeline
 
 on:
   push:
-    branches: [ main ]
+    branches: [main, practice/polling-quality-control]
     tags: [ 'kt*' ]
   pull_request:
     branches: [ main ]
 
 jobs:
+  polling-analysis:
+    name: Polling code analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Ruff
+        run: python -m pip install ruff==0.16.8
+      - name: Check PollingEngine and its tests
+        run: python -m ruff check --isolated --select E9,F,I src/da/polling_engine.py src/tests/test_polling_engine.py
+
   test:
     name: Python tests
     runs-on: ubuntu-latest
