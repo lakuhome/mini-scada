@@ -93,6 +93,7 @@ class PollingEngine:
         if length != expected_bytes + 3 or pdu[1] != expected_bytes or len(pdu) != expected_bytes + 2:
             raise ModbusResponseError("Invalid FC03 register count or payload length")
         values = struct.unpack(f">{register_count}H", pdu[2:])
+        logger.debug("Received complete FC03 response TX=%s: %s registers", tx_id, register_count)
         for address, tag_id in self.tag_map.items():
             tag = self.bus.get(tag_id) or Tag(id=tag_id)
             tag.update_value(values[address])
@@ -161,8 +162,11 @@ if __name__ == "__main__":
         default=1.0,
         help="Polling interval in seconds",
     )
+    parser.add_argument("--debug", action="store_true", help="Log completed FC03 exchanges")
 
     args = parser.parse_args()
+    if args.debug:
+        logger.setLevel(logging.DEBUG)
 
     print("Mini-SCADA Polling Engine")
     print("Version: 0.1.0")

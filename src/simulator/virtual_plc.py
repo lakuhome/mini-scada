@@ -12,8 +12,9 @@ logger = logging.getLogger("VirtualPLC")
 
 class VirtualPLC:
     def __init__(self, host: str = "127.0.0.1", port: int = 5020,
-                 response_delay: float = 0, disconnect_every: int = 0):
-        if response_delay < 0 or disconnect_every < 0:
+                 response_delay: float = 0, disconnect_every: int = 0,
+                 fragment_delay: float = 0):
+        if response_delay < 0 or disconnect_every < 0 or fragment_delay < 0:
             raise ValueError("Fault parameters must be non-negative")
         self.host = host
         self.port = port
@@ -22,6 +23,7 @@ class VirtualPLC:
         self._server = None
         self.response_delay = response_delay
         self.disconnect_every = disconnect_every
+        self.fragment_delay = fragment_delay
         self._clients = set()
 
         # Начальные значения технологических параметров:
@@ -77,7 +79,9 @@ class VirtualPLC:
             while self._running:
                 try:
                     mbap_bytes = await reader.readexactly(7)
-                except asyncio.IncompleteReadError:
+                except asyncio.IncompleteReadError as error:
+                    if error.partial:
+                        logger.warning("Client closed during the Modbus header after %s bytes", len(error.partial))
                     break
 
                 transaction_id, protocol_id, length, unit_id = struct.unpack('>HHHB', mbap_bytes)
@@ -131,11 +135,19 @@ class VirtualPLC:
                     )
 
                     full_response = header_bytes + packed_data
+                    if self.fragment_delay:
+                        writer.write(full_response[:4])
+                        await writer.drain()
+                        await asyncio.sleep(self.fragment_delay)
+                        full_response = full_response[4:]
 
                     writer.write(full_response)
                     await writer.drain()
 
-                    logger.info(f"Successfully replied with {register_count} registers. Total bytes sent: {len(full_response)}")
+                    logger.info(
+                        "Replied with %s registers (%s bytes)",
+                        register_count, len(header_bytes) + len(packed_data),
+                    )
 
                 elif function_code == 6:
                     start_address, write_value = struct.unpack('>HH', pdu_bytes[1:5])
@@ -228,6 +240,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--response-delay", type=float, default=0, help="Delay each response, seconds")
     parser.add_argument("--disconnect-every", type=int, default=0, help="Drop every Nth request per connection (0 disables)")
+    parser.add_argument("--fragment-delay", type=float, default=0, help="Delay between two parts of an FC03 response")
 
     args = parser.parse_args()
 
@@ -241,6 +254,7 @@ if __name__ == "__main__":
         port=args.port,
         response_delay=args.response_delay,
         disconnect_every=args.disconnect_every,
+        fragment_delay=args.fragment_delay,
     )
 
     try:

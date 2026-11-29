@@ -1,0 +1,30 @@
+name: Polling system experiment
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'practice/0104-pz03-polling/**'
+      - '.github/workflows/polling-practice.yml'
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install strace if needed
+        run: command -v strace || (sudo apt-get update && sudo apt-get install -y strace)
+      - name: Trace local PLC exchange
+        shell: bash
+        run: |
+          mkdir -p trace
+          python -u practice/0104-pz03-polling/trace_exchange.py trace | tee trace/processes.txt
+      - name: Save system trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: polling-system-trace
+          path: trace/

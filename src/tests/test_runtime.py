@@ -21,6 +21,34 @@ async def wait_until(predicate):
 
 
 @pytest.mark.asyncio
+async def test_split_fc03_reply_and_early_client_shutdown():
+    plc = VirtualPLC(port=0, fragment_delay=0.03)
+    plc_task = asyncio.create_task(plc.run())
+    poll_task = None
+    try:
+        await wait_until(lambda: plc._server is not None)
+        port = plc._server.sockets[0].getsockname()[1]
+        poller = PollingEngine(port=port, interval=0.01, timeout=1)
+        poll_task = asyncio.create_task(poller.run())
+        await wait_until(lambda: poller.transaction_id >= 3)
+        assert poller.bus.get("Boiler_Temp_01").quality == "GOOD"
+        assert poller.bus.get("Temp_Setpoint_01").value == 800
+        assert len(plc._clients) == 1
+        poll_task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await poll_task
+        await wait_until(lambda: not plc._clients)
+        assert plc._server.is_serving()
+    finally:
+        plc.stop()
+        if poll_task is not None:
+            poll_task.cancel()
+        plc_task.cancel()
+        tasks = [task for task in (plc_task, poll_task) if task is not None]
+        await asyncio.gather(*tasks, return_exceptions=True)
+
+
+@pytest.mark.asyncio
 async def test_real_plc_command_archive_and_recovery(tmp_path):
     plc = VirtualPLC(port=0)
     plc_task = asyncio.create_task(plc.run())
