@@ -4,6 +4,12 @@ from src.core.models import Tag
 from src.core.deadband import DeadbandFilter
 
 
+@pytest.mark.parametrize("threshold", [float("nan"), float("inf"), float("-inf")])
+def test_non_finite_threshold_is_rejected(threshold):
+    with pytest.raises(ValueError, match="finite"):
+        DeadbandFilter(threshold)
+
+
 def make_tag(tag_id: str = "TEMP_01", value: float = 0.0) -> Tag:
     """Вспомогательная фабрика тестовых тегов."""
     return Tag(
