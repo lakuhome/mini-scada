@@ -23,6 +23,8 @@ class DeadbandFilter:
 
     def would_store(self, tag: Tag) -> bool:
         """Возвращает решение фильтра, не изменяя последнее сохранённое состояние."""
+        if not isinstance(tag, Tag):
+            raise TypeError("tag must be a Tag")
         last_state = self._last_values.get(tag.id)
 
         if last_state is None:

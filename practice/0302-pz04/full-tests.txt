@@ -1,0 +1,5 @@
+WSL Ubuntu; existing mini-scada virtualenv.
+$ python -m pytest -q src/tests practice/0302-pz04/test_regression.py
+........................................................................ [ 61%]
+.............................................                            [100%]
+117 passed in 3.85s

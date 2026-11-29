@@ -1,0 +1,21 @@
+Baseline code 348743a, reproducible fixture commit 5a1b63e.
+$ python -X tracemalloc=5 -m pytest -q src/tests/test_deadband.py
+15 passed in 0.21s
+
+$ python practice/0302-pz04/diagnose.py
+Python 3.12.10; SQLite 3.49.1; Windows-11-10.0.26200-SP0; tracemalloc frames=5; cycles=20
+idle: traced_current=2091 bytes; traced_peak=9896 bytes; threads=1
+invalid input: FAIL; expected=TypeError; actual=AttributeError; state_unchanged=True
+SQLite INSERT: PASS; diagnostic insert refusal; history_after_failure=[20.0]; retry_allowed=True; history_after_retry=[22.0, 20.0]; connection_closed=True
+after cycle 10: traced_current=85027 bytes; traced_peak=136672 bytes; threads=1
+after cycle 20: traced_current=85182 bytes; traced_peak=136672 bytes; threads=1
+after cleanup: traced_current=88474 bytes; traced_peak=136672 bytes; threads=1
+temporary directory removed: True
+diagnostic_exit=1
+
+$ python -m pytest -q practice/0302-pz04/test_regression.py
+FAILED practice/0302-pz04/test_regression.py::test_invalid_tag_is_rejected_before_deadband_changes
+E AttributeError: 'NoneType' object has no attribute 'id'
+src/core/deadband.py:26: AttributeError
+1 failed in 0.10s
+regression_exit=1
