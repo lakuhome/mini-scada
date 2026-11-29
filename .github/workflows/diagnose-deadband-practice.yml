@@ -25,3 +25,7 @@ jobs:
         run: python practice/0302-pz03/analyze.py
       - name: Run Deadband and regression tests
         run: python -m pytest -q src/tests/test_deadband.py practice/0302-pz04/test_regression.py
+      - name: Verify CR-001 retry after rejected SQLite write
+        run: >-
+          python -m pytest -q
+          src/tests/test_storage_cr001_r5.py::test_cr001_sqlite_write_failure_does_not_advance_deadband
