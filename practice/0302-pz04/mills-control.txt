@@ -1,0 +1,152 @@
+2026-11-29 (Europe/Moscow); Windows; Python 3.12.10; baseline 0c8a2b47845473c7b79dc3bcd208511431bb0c20.
+$ python practice/0302-pz04/mills_control.py
+
+=== baseline ===
+................                                                         [100%]
+16 passed in 0.06s
+
+=== D1 ===
+...........F..F.                                                         [100%]
+================================== FAILURES ===================================
+_______________ test_tc_db_09_boundary_exact_threshold_positive _______________
+src\tests\test_deadband.py:91: in test_tc_db_09_boundary_exact_threshold_positive
+    assert filter_.should_store(make_tag("TEMP_01", 10.50)) is True
+E   AssertionError: assert False is True
+E    +  where False = should_store(Tag(id='TEMP_01', value=10.5, timestamp=1795971555.8308096, quality=<Quality.GOOD: 'GOOD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x000001BC7FA952B0>.should_store
+E    +    and   Tag(id='TEMP_01', value=10.5, timestamp=1795971555.8308096, quality=<Quality.GOOD: 'GOOD'>) = make_tag('TEMP_01', 10.5)
+_______________ test_tc_db_12_boundary_exact_threshold_negative _______________
+src\tests\test_deadband.py:112: in test_tc_db_12_boundary_exact_threshold_negative
+    assert filter_.should_store(make_tag("TEMP_01", 9.50)) is True
+E   AssertionError: assert False is True
+E    +  where False = should_store(Tag(id='TEMP_01', value=9.5, timestamp=1795971555.9147768, quality=<Quality.GOOD: 'GOOD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x000001BC7FA94A70>.should_store
+E    +    and   Tag(id='TEMP_01', value=9.5, timestamp=1795971555.9147768, quality=<Quality.GOOD: 'GOOD'>) = make_tag('TEMP_01', 9.5)
+=========================== short test summary info ===========================
+FAILED src/tests/test_deadband.py::test_tc_db_09_boundary_exact_threshold_positive
+FAILED src/tests/test_deadband.py::test_tc_db_12_boundary_exact_threshold_negative
+2 failed, 14 passed in 0.12s
+
+=== D2 ===
+.......F......F.                                                         [100%]
+================================== FAILURES ===================================
+_____________________ test_tc_db_05_significant_decrease ______________________
+src\tests\test_deadband.py:56: in test_tc_db_05_significant_decrease
+    assert filter_.should_store(make_tag("TEMP_01", 18.5)) is True
+E   AssertionError: assert False is True
+E    +  where False = should_store(Tag(id='TEMP_01', value=18.5, timestamp=1795971556.7415936, quality=<Quality.GOOD: 'GOOD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x0000015FF25F6450>.should_store
+E    +    and   Tag(id='TEMP_01', value=18.5, timestamp=1795971556.7415936, quality=<Quality.GOOD: 'GOOD'>) = make_tag('TEMP_01', 18.5)
+_______________ test_tc_db_12_boundary_exact_threshold_negative _______________
+src\tests\test_deadband.py:112: in test_tc_db_12_boundary_exact_threshold_negative
+    assert filter_.should_store(make_tag("TEMP_01", 9.50)) is True
+E   AssertionError: assert False is True
+E    +  where False = should_store(Tag(id='TEMP_01', value=9.5, timestamp=1795971556.8187273, quality=<Quality.GOOD: 'GOOD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x0000015FF25F7680>.should_store
+E    +    and   Tag(id='TEMP_01', value=9.5, timestamp=1795971556.8187273, quality=<Quality.GOOD: 'GOOD'>) = make_tag('TEMP_01', 9.5)
+=========================== short test summary info ===========================
+FAILED src/tests/test_deadband.py::test_tc_db_05_significant_decrease - Asser...
+FAILED src/tests/test_deadband.py::test_tc_db_12_boundary_exact_threshold_negative
+2 failed, 14 passed in 0.12s
+
+=== D3 ===
+...F..FF.F.FF.FF                                                         [100%]
+================================== FAILURES ===================================
+__________________ test_tc_db_01_first_value_initialization ___________________
+src\tests\test_deadband.py:28: in test_tc_db_01_first_value_initialization
+    assert filter_.should_store(make_tag("TEMP_01", 20.0)) is True
+E   AssertionError: assert False is True
+E    +  where False = should_store(Tag(id='TEMP_01', value=20.0, timestamp=1795971557.6816835, quality=<Quality.GOOD: 'GOOD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x0000020EAE824FE0>.should_store
+E    +    and   Tag(id='TEMP_01', value=20.0, timestamp=1795971557.6816835, quality=<Quality.GOOD: 'GOOD'>) = make_tag('TEMP_01', 20.0)
+_____________________ test_tc_db_04_significant_increase ______________________
+src\tests\test_deadband.py:49: in test_tc_db_04_significant_increase
+    assert filter_.should_store(make_tag("TEMP_01", 21.5)) is True
+E   AssertionError: assert False is True
+E    +  where False = should_store(Tag(id='TEMP_01', value=21.5, timestamp=1795971557.7562578, quality=<Quality.GOOD: 'GOOD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x0000020EAE827A10>.should_store
+E    +    and   Tag(id='TEMP_01', value=21.5, timestamp=1795971557.7562578, quality=<Quality.GOOD: 'GOOD'>) = make_tag('TEMP_01', 21.5)
+_____________________ test_tc_db_05_significant_decrease ______________________
+src\tests\test_deadband.py:56: in test_tc_db_05_significant_decrease
+    assert filter_.should_store(make_tag("TEMP_01", 18.5)) is True
+E   AssertionError: assert False is True
+E    +  where False = should_store(Tag(id='TEMP_01', value=18.5, timestamp=1795971557.760214, quality=<Quality.GOOD: 'GOOD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x0000020EAE8C0CB0>.should_store
+E    +    and   Tag(id='TEMP_01', value=18.5, timestamp=1795971557.760214, quality=<Quality.GOOD: 'GOOD'>) = make_tag('TEMP_01', 18.5)
+___________________ test_tc_db_07_multiple_independent_tags ___________________
+src\tests\test_deadband.py:69: in test_tc_db_07_multiple_independent_tags
+    assert filter_.should_store(make_tag("TEMP_01", 10.0)) is True
+E   AssertionError: assert False is True
+E    +  where False = should_store(Tag(id='TEMP_01', value=10.0, timestamp=1795971557.764208, quality=<Quality.GOOD: 'GOOD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x0000020EAE8C1C70>.should_store
+E    +    and   Tag(id='TEMP_01', value=10.0, timestamp=1795971557.764208, quality=<Quality.GOOD: 'GOOD'>) = make_tag('TEMP_01', 10.0)
+_______________ test_tc_db_09_boundary_exact_threshold_positive _______________
+src\tests\test_deadband.py:91: in test_tc_db_09_boundary_exact_threshold_positive
+    assert filter_.should_store(make_tag("TEMP_01", 10.50)) is True
+E   AssertionError: assert False is True
+E    +  where False = should_store(Tag(id='TEMP_01', value=10.5, timestamp=1795971557.764208, quality=<Quality.GOOD: 'GOOD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x0000020EAE8C26F0>.should_store
+E    +    and   Tag(id='TEMP_01', value=10.5, timestamp=1795971557.764208, quality=<Quality.GOOD: 'GOOD'>) = make_tag('TEMP_01', 10.5)
+_________________ test_tc_db_10_boundary_just_above_positive __________________
+src\tests\test_deadband.py:98: in test_tc_db_10_boundary_just_above_positive
+    assert filter_.should_store(make_tag("TEMP_01", 10.51)) is True
+E   AssertionError: assert False is True
+E    +  where False = should_store(Tag(id='TEMP_01', value=10.51, timestamp=1795971557.7766573, quality=<Quality.GOOD: 'GOOD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x0000020EAE8C2BA0>.should_store
+E    +    and   Tag(id='TEMP_01', value=10.51, timestamp=1795971557.7766573, quality=<Quality.GOOD: 'GOOD'>) = make_tag('TEMP_01', 10.51)
+_______________ test_tc_db_12_boundary_exact_threshold_negative _______________
+src\tests\test_deadband.py:112: in test_tc_db_12_boundary_exact_threshold_negative
+    assert filter_.should_store(make_tag("TEMP_01", 9.50)) is True
+E   AssertionError: assert False is True
+E    +  where False = should_store(Tag(id='TEMP_01', value=9.5, timestamp=1795971557.781904, quality=<Quality.GOOD: 'GOOD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x0000020EAE8C3380>.should_store
+E    +    and   Tag(id='TEMP_01', value=9.5, timestamp=1795971557.781904, quality=<Quality.GOOD: 'GOOD'>) = make_tag('TEMP_01', 9.5)
+___________________ test_bad_quality_transition_equal_value ___________________
+test_quality_transition.py:7: in test_bad_quality_transition_equal_value
+    assert filter_.should_store(Tag("TEMP", 20.0, 0, Quality.GOOD))
+E   AssertionError: assert False
+E    +  where False = should_store(Tag(id='TEMP', value=20.0, timestamp=0, quality=<Quality.GOOD: 'GOOD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x0000020EAE8C37D0>.should_store
+E    +    and   Tag(id='TEMP', value=20.0, timestamp=0, quality=<Quality.GOOD: 'GOOD'>) = Tag('TEMP', 20.0, 0, <Quality.GOOD: 'GOOD'>)
+E    +      where <Quality.GOOD: 'GOOD'> = Quality.GOOD
+=========================== short test summary info ===========================
+FAILED src/tests/test_deadband.py::test_tc_db_01_first_value_initialization
+FAILED src/tests/test_deadband.py::test_tc_db_04_significant_increase - Asser...
+FAILED src/tests/test_deadband.py::test_tc_db_05_significant_decrease - Asser...
+FAILED src/tests/test_deadband.py::test_tc_db_07_multiple_independent_tags - ...
+FAILED src/tests/test_deadband.py::test_tc_db_09_boundary_exact_threshold_positive
+FAILED src/tests/test_deadband.py::test_tc_db_10_boundary_just_above_positive
+FAILED src/tests/test_deadband.py::test_tc_db_12_boundary_exact_threshold_negative
+FAILED test_quality_transition.py::test_bad_quality_transition_equal_value - ...
+8 failed, 8 passed in 0.15s
+
+=== D4 ===
+.........F......                                                         [100%]
+================================== FAILURES ===================================
+___________________ test_tc_db_07_multiple_independent_tags ___________________
+src\tests\test_deadband.py:73: in test_tc_db_07_multiple_independent_tags
+    assert filter_.should_store(make_tag("TEMP_01", 10.2)) is False
+E   AssertionError: assert True is False
+E    +  where True = should_store(Tag(id='TEMP_01', value=10.2, timestamp=1795971558.6863801, quality=<Quality.GOOD: 'GOOD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x0000023A100C52B0>.should_store
+E    +    and   Tag(id='TEMP_01', value=10.2, timestamp=1795971558.6863801, quality=<Quality.GOOD: 'GOOD'>) = make_tag('TEMP_01', 10.2)
+=========================== short test summary info ===========================
+FAILED src/tests/test_deadband.py::test_tc_db_07_multiple_independent_tags - ...
+1 failed, 15 passed in 0.14s
+
+=== D5 ===
+...............F                                                         [100%]
+================================== FAILURES ===================================
+___________________ test_bad_quality_transition_equal_value ___________________
+test_quality_transition.py:8: in test_bad_quality_transition_equal_value
+    assert filter_.should_store(Tag("TEMP", 20.0, 1, Quality.BAD))
+E   AssertionError: assert False
+E    +  where False = should_store(Tag(id='TEMP', value=20.0, timestamp=1, quality=<Quality.BAD: 'BAD'>))
+E    +    where should_store = <src.core.deadband.DeadbandFilter object at 0x000001D7E1737C20>.should_store
+E    +    and   Tag(id='TEMP', value=20.0, timestamp=1, quality=<Quality.BAD: 'BAD'>) = Tag('TEMP', 20.0, 1, <Quality.BAD: 'BAD'>)
+E    +      where <Quality.BAD: 'BAD'> = Quality.BAD
+=========================== short test summary info ===========================
+FAILED test_quality_transition.py::test_bad_quality_transition_equal_value - ...
+1 failed, 15 passed in 0.13s
+
+M=5 m=5 n=0 (observed in the baseline suite)
