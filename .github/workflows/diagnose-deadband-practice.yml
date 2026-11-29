@@ -1,0 +1,27 @@
+name: Deadband diagnostic regression (practice)
+
+on:
+  pull_request:
+    branches:
+      - practice/0302-pz04-base
+      - practice/0302-pz04
+  push:
+    branches:
+      - practice/0302-pz04
+      - practice/0302-pz04-cr001
+
+jobs:
+  fast:
+    name: Fast / Deadband diagnostics
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install project test dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify Deadband static checks
+        run: python practice/0302-pz03/analyze.py
+      - name: Run Deadband and regression tests
+        run: python -m pytest -q src/tests/test_deadband.py practice/0302-pz04/test_regression.py

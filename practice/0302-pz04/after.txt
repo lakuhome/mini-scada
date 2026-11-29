@@ -1,0 +1,13 @@
+$ python practice/0302-pz04/diagnose.py
+Python 3.12.10; SQLite 3.49.1; Windows-11-10.0.26200-SP0; tracemalloc frames=5; cycles=20
+idle: traced_current=2091 bytes; traced_peak=10960 bytes; threads=1
+invalid input: PASS; expected=TypeError; actual=TypeError; state_unchanged=True
+SQLite INSERT: PASS; diagnostic insert refusal; history_after_failure=[20.0]; retry_allowed=True; history_after_retry=[22.0, 20.0]; connection_closed=True
+after cycle 10: traced_current=84885 bytes; traced_peak=135770 bytes; threads=1
+after cycle 20: traced_current=85064 bytes; traced_peak=137091 bytes; threads=1
+files after closing: ['fault-00.db', 'fault-01.db', 'fault-02.db', 'fault-03.db', 'fault-04.db', 'fault-05.db', 'fault-06.db', 'fault-07.db', 'fault-08.db', 'fault-09.db', 'fault-10.db', 'fault-11.db', 'fault-12.db', 'fault-13.db', 'fault-14.db', 'fault-15.db', 'fault-16.db', 'fault-17.db', 'fault-18.db', 'fault-19.db']
+after cleanup: traced_current=88311 bytes; traced_peak=137091 bytes; threads=1
+temporary directory removed: True
+$ python -m pytest -q practice/0302-pz04/test_regression.py
+.                                                                        [100%]
+1 passed in 0.01s
