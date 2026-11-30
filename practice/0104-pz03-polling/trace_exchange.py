@@ -8,8 +8,7 @@ import time
 from pathlib import Path
 
 
-OUT = Path(sys.argv[1])
-OUT.mkdir(parents=True, exist_ok=True)
+OUT = None
 PORT = "15023"
 active = {}
 
@@ -37,9 +36,25 @@ def start(name, module, *args):
             ],
             stdout=log,
             stderr=subprocess.STDOUT,
+            start_new_session=True,
         )
-    children = Path(f"/proc/{tracer.pid}/task/{tracer.pid}/children")
-    pid = int(wait_for(lambda: children.read_text().strip()).split()[0])
+    try:
+        children = Path(f"/proc/{tracer.pid}/task/{tracer.pid}/children")
+        pid = int(wait_for(lambda: children.read_text().strip()).split()[0])
+    except BaseException:
+        try:
+            os.killpg(tracer.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        try:
+            tracer.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(tracer.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            tracer.wait()
+        raise
     active[name] = (tracer, pid, journal)
 
 
@@ -72,7 +87,18 @@ def snapshot(stage):
             print(line)
 
 
-try:
+def main():
+    global OUT
+    OUT = Path(sys.argv[1])
+    OUT.mkdir(parents=True, exist_ok=True)
+    try:
+        run_experiment()
+    finally:
+        for name in list(active):
+            stop(name)
+
+
+def run_experiment():
     print("Expected: absent PLC -> BAD; fragmented reply -> complete frame; PLC restart -> reconnect.")
     print("Expected: early client exit closes its socket; PLC stays listening.")
     start("poller", "src.da.polling_engine", "--interval", "0.2", "--debug")
@@ -93,6 +119,7 @@ try:
     stop("poller")
     wait_log("plc-restart", "Connection closed")
     snapshot("client stopped")
-finally:
-    for name in list(active):
-        stop(name)
+
+
+if __name__ == "__main__":
+    main()
