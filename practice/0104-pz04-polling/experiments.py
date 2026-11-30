@@ -42,25 +42,24 @@ def summary(times):
 
 
 def cpu():
-    result = {}
     reference = decode(COUNT)
-    for workers in [0, *dict.fromkeys((1, 2, os.cpu_count() or 1))]:
-        def operation():
-            if workers == 0:
-                return decode(COUNT)
-            chunks = [COUNT // workers] * workers
-            chunks[0] += COUNT % workers
-            with ProcessPoolExecutor(max_workers=workers) as executor:
-                return sum(executor.map(decode, chunks))
+    workers_list = [0, *dict.fromkeys((1, 2, os.cpu_count() or 1))]
+    samples = {str(workers): [] for workers in workers_list}
+    for run in range(REPEATS + 2):
+        for workers in workers_list:
+            def operation():
+                if workers == 0:
+                    return decode(COUNT)
+                chunks = [COUNT // workers] * workers
+                chunks[0] += COUNT % workers
+                with ProcessPoolExecutor(max_workers=workers) as executor:
+                    return sum(executor.map(decode, chunks))
 
-        times = []
-        for run in range(REPEATS + 2):
             duration, value = timed(operation)
             assert value == reference
             if run >= 2:
-                times.append(duration)
-        result[str(workers)] = summary(times)
-    return result
+                samples[str(workers)].append(duration)
+    return {workers: summary(times) for workers, times in samples.items()}
 
 
 async def io_server(reader, writer):
@@ -107,12 +106,14 @@ async def io():
     server = await asyncio.start_server(io_server, "127.0.0.1", 0)
     port = server.sockets[0].getsockname()[1]
     try:
-        results = {"sync": summary([(await asyncio.to_thread(sync_io_trial, port))
-                                    for _ in range(REPEATS + 2)][2:])}
-        results.update({str(limit): summary([(await io_trial(port, limit))
-                                              for _ in range(REPEATS + 2)][2:])
-                        for limit in (2, 4, 8)})
-        return results
+        samples = {str(limit): [] for limit in ("sync", 2, 4, 8)}
+        for run in range(REPEATS + 2):
+            for limit in ("sync", 2, 4, 8):
+                duration = (await asyncio.to_thread(sync_io_trial, port) if limit == "sync"
+                            else await io_trial(port, limit))
+                if run >= 2:
+                    samples[str(limit)].append(duration)
+        return {limit: summary(times) for limit, times in samples.items()}
     finally:
         server.close()
         await server.wait_closed()
@@ -199,8 +200,13 @@ async def poll_trial(interval):
 
 
 async def polling():
-    return {str(interval): summary([(await poll_trial(interval)) for _ in range(REPEATS + 2)][2:])
-            for interval in (0.1, 0.01)}
+    samples = {str(interval): [] for interval in (0.1, 0.01)}
+    for run in range(REPEATS + 2):
+        for interval in (0.1, 0.01):
+            duration = await poll_trial(interval)
+            if run >= 2:
+                samples[str(interval)].append(duration)
+    return {interval: summary(times) for interval, times in samples.items()}
 
 
 def main():
