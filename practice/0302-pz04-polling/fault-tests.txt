@@ -1,0 +1,49 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\linx9\OneDrive\Desktop\mini-scada\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\linx9\OneDrive\Desktop\mini-scada\.practice-diagnostics
+configfile: pytest.ini
+plugins: anyio-4.15.0, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 32 items
+
+src/tests/test_polling_engine.py::test_pe_01_initialization_defaults PASSED [  3%]
+src/tests/test_polling_engine.py::test_pe_02_mark_all_tags_bad_fr01_1 PASSED [  6%]
+src/tests/test_polling_engine.py::test_pe_03_read_registers_success PASSED [  9%]
+src/tests/test_polling_engine.py::test_pe_04_read_registers_unexpected_function_code PASSED [ 12%]
+src/tests/test_polling_engine.py::test_pe_05_custom_tag_map PASSED       [ 15%]
+src/tests/test_polling_engine.py::test_pe_06_stop_method PASSED          [ 18%]
+src/tests/test_polling_engine.py::test_pe_07_request_packing_matches_protocol PASSED [ 21%]
+src/tests/test_polling_engine.py::test_pe_08_partial_registers_mapped PASSED [ 25%]
+src/tests/test_polling_engine.py::test_pe_09_transaction_id_wrap_around PASSED [ 28%]
+src/tests/test_polling_engine.py::test_pe_10_tag_quality_transition PASSED [ 31%]
+src/tests/test_polling_engine.py::test_invalid_response_never_updates_tags[\x00\x02\x00\x00\x00\r\x01-] PASSED [ 34%]
+src/tests/test_polling_engine.py::test_invalid_response_never_updates_tags[\x00\x01\x00\x01\x00\r\x01-] PASSED [ 37%]
+src/tests/test_polling_engine.py::test_invalid_response_never_updates_tags[\x00\x01\x00\x00\x00\r\x02-] PASSED [ 40%]
+src/tests/test_polling_engine.py::test_invalid_response_never_updates_tags[\x00\x01\x00\x00\x00\xfe\x01-] PASSED [ 43%]
+src/tests/test_polling_engine.py::test_invalid_response_never_updates_tags[\x00\x01\x00\x00\x00\r\x01-\x03\x08\x00\x01\x00\x02\x00\x03\x00\x04\x00\x05] PASSED [ 46%]
+src/tests/test_polling_engine.py::test_invalid_response_never_updates_tags[\x00\x01\x00\x00\x00\x05\x01-\x03\x02\x00\x01] PASSED [ 50%]
+src/tests/test_polling_engine.py::test_failure_marks_bad_then_reconnects_and_recovers[silence] PASSED [ 53%]
+src/tests/test_polling_engine.py::test_failure_marks_bad_then_reconnects_and_recovers[bad_header] PASSED [ 56%]
+src/tests/test_polling_engine.py::test_failure_marks_bad_then_reconnects_and_recovers[truncated] PASSED [ 59%]
+src/tests/test_polling_nonfinite.py::test_nonfinite_timing_rejected_before_polling[nan-timeout] PASSED [ 62%]
+src/tests/test_polling_nonfinite.py::test_nonfinite_timing_rejected_before_polling[nan-retry_interval] PASSED [ 65%]
+src/tests/test_polling_nonfinite.py::test_nonfinite_timing_rejected_before_polling[inf-timeout] PASSED [ 68%]
+src/tests/test_polling_nonfinite.py::test_nonfinite_timing_rejected_before_polling[inf-retry_interval] PASSED [ 71%]
+src/tests/test_polling_nonfinite.py::test_nonfinite_timing_rejected_before_polling[-inf-timeout] PASSED [ 75%]
+src/tests/test_polling_nonfinite.py::test_nonfinite_timing_rejected_before_polling[-inf-retry_interval] PASSED [ 78%]
+src/tests/test_runtime.py::test_split_fc03_reply_and_early_client_shutdown PASSED [ 81%]
+src/tests/test_runtime.py::test_real_plc_command_archive_and_recovery PASSED [ 84%]
+src/tests/test_runtime.py::test_websocket_snapshot_multiple_clients_and_json_safety PASSED [ 87%]
+src/tests/test_runtime.py::test_catalog_denies_writes_by_default_and_serves_panel PASSED [ 90%]
+src/tests/test_runtime.py::test_simulator_temperature_approaches_setpoint PASSED [ 93%]
+src/tests/test_runtime.py::test_simulator_fault_controls_and_poller_recovery[delay] PASSED [ 96%]
+src/tests/test_runtime.py::test_simulator_fault_controls_and_poller_recovery[disconnect] PASSED [100%]
+
+============================== warnings summary ===============================
+..\venv\Lib\site-packages\starlette\testclient.py:53
+  C:\Users\linx9\OneDrive\Desktop\mini-scada\venv\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 32 passed, 1 warning in 3.37s ========================

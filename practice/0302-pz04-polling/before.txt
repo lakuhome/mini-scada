@@ -1,0 +1,28 @@
+FFFF..                                                                   [100%]
+================================== FAILURES ===================================
+_________ test_nonfinite_timing_rejected_before_polling[nan-timeout] __________
+src\tests\test_polling_nonfinite.py:11: in test_nonfinite_timing_rejected_before_polling
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+______ test_nonfinite_timing_rejected_before_polling[nan-retry_interval] ______
+src\tests\test_polling_nonfinite.py:11: in test_nonfinite_timing_rejected_before_polling
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_________ test_nonfinite_timing_rejected_before_polling[inf-timeout] __________
+src\tests\test_polling_nonfinite.py:11: in test_nonfinite_timing_rejected_before_polling
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+______ test_nonfinite_timing_rejected_before_polling[inf-retry_interval] ______
+src\tests\test_polling_nonfinite.py:11: in test_nonfinite_timing_rejected_before_polling
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ===========================
+FAILED src/tests/test_polling_nonfinite.py::test_nonfinite_timing_rejected_before_polling[nan-timeout]
+FAILED src/tests/test_polling_nonfinite.py::test_nonfinite_timing_rejected_before_polling[nan-retry_interval]
+FAILED src/tests/test_polling_nonfinite.py::test_nonfinite_timing_rejected_before_polling[inf-timeout]
+FAILED src/tests/test_polling_nonfinite.py::test_nonfinite_timing_rejected_before_polling[inf-retry_interval]
+4 failed, 2 passed in 0.50s
