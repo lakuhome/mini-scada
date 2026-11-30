@@ -1,11 +1,12 @@
 import asyncio
 import struct
-import pytest
 from unittest.mock import AsyncMock, MagicMock
+
+import pytest
 
 from src.core.bus import InMemoryBus
 from src.core.models import Tag
-from src.da.polling_engine import PollingEngine, DEFAULT_TAG_MAP, ModbusResponseError
+from src.da.polling_engine import DEFAULT_TAG_MAP, ModbusResponseError, PollingEngine
 
 
 def test_pe_01_initialization_defaults():
@@ -102,7 +103,7 @@ def test_pe_05_custom_tag_map():
     """PE-05: Поддержка произвольной карты тегов технологического процесса."""
     custom_map = {0: "PUMP_SPEED", 1: "VALVE_STATE"}
     bus = InMemoryBus()
-    engine = PollingEngine(bus=bus, tag_map=custom_map)
+    PollingEngine(bus=bus, tag_map=custom_map)
 
     assert bus.get("PUMP_SPEED") is not None
     assert bus.get("VALVE_STATE") is not None
