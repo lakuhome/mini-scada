@@ -1,7 +1,7 @@
-import asyncio
-import struct
-import logging
 import argparse
+import asyncio
+import logging
+import struct
 
 from src.core.bus import InMemoryBus
 from src.core.models import Tag
