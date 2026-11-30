@@ -1,0 +1,19 @@
+name: Polling performance correctness
+on:
+  push:
+    branches: [practice/polling-performance]
+  pull_request:
+    branches: [practice/polling-system]
+    paths:
+      - 'practice/0104-pz04-polling/**'
+      - '.github/workflows/polling-performance.yml'
+jobs:
+  correctness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q src/tests/test_polling_engine.py src/tests/test_runtime.py
