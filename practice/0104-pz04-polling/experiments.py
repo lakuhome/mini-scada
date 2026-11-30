@@ -119,22 +119,22 @@ async def io():
 
 
 def race(locked):
-    history = {"temperature": 0}
+    pending = {"temperature": []}
     ready = Barrier(2)
     lock = Lock()
 
-    def update():
+    def update(value):
         if locked:
             with lock:
-                history["temperature"] += 1
+                pending["temperature"] = pending["temperature"] + [value]
         else:
-            previous = history["temperature"]
+            previous = pending["temperature"]
             ready.wait()
-            history["temperature"] = previous + 1
+            pending["temperature"] = previous + [value]
 
     with ThreadPoolExecutor(max_workers=2) as pool:
-        list(pool.map(lambda _: update(), range(2)))
-    return history["temperature"] == 2
+        list(pool.map(update, (750, 800)))
+    return sorted(pending["temperature"]) == [750, 800]
 
 
 def shared():
