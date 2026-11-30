@@ -152,6 +152,28 @@ def shared():
     return results
 
 
+def lock_cost():
+    lock = Lock()
+    results = {}
+    for locked in (False, True):
+        durations = []
+        for run in range(REPEATS + 2):
+            value = 0
+            start = time.perf_counter()
+            for _ in range(100000):
+                if locked:
+                    with lock:
+                        value += 1
+                else:
+                    value += 1
+            elapsed = time.perf_counter() - start
+            assert value == 100000
+            if run >= 2:
+                durations.append(elapsed)
+        results[str(locked)] = summary(durations)
+    return results
+
+
 async def poll_trial(interval):
     plc = VirtualPLC(port=0, response_delay=0.05)
     plc_task = asyncio.create_task(plc.run())
@@ -187,7 +209,8 @@ def main():
     logging.disable(logging.CRITICAL)
     result = {"environment": {"python": sys.version, "platform": platform.platform(),
                               "processor": platform.processor(), "logical_cpus": os.cpu_count()},
-              "cpu": cpu(), "io": asyncio.run(io()), "shared": shared(), "polling": asyncio.run(polling())}
+              "cpu": cpu(), "io": asyncio.run(io()), "shared": shared(),
+              "lock_cost": lock_cost(), "polling": asyncio.run(polling())}
     target = Path(__file__).with_name("results.json")
     target.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result, indent=2))
