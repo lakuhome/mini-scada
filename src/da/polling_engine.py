@@ -2,6 +2,7 @@ import asyncio
 import struct
 import logging
 import argparse
+import math
 
 from src.core.bus import InMemoryBus
 from src.core.models import Tag
@@ -41,8 +42,10 @@ class PollingEngine:
         self.interval = interval
         self.bus = bus if bus is not None else InMemoryBus()
         self.tag_map = tag_map if tag_map is not None else DEFAULT_TAG_MAP
-        if timeout <= 0 or retry_interval < 0:
-            raise ValueError("timeout must be positive and retry_interval non-negative")
+        if not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError("timeout must be finite and positive")
+        if not math.isfinite(retry_interval) or retry_interval < 0:
+            raise ValueError("retry_interval must be finite and non-negative")
         if not self.tag_map or any(not isinstance(address, int) or not 0 <= address < 125 for address in self.tag_map):
             raise ValueError("tag_map must contain register addresses between 0 and 124")
         self.timeout = timeout

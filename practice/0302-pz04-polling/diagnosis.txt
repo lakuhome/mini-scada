@@ -1,0 +1,5 @@
+tracemalloc after idle: (0, 46)
+after failed connections and shutdown #1: (593943, 708147)
+after failed connections and shutdown #2: (526487, 718504)
+after failed connections and shutdown #3: (536726, 724423)
+tracemalloc reports Python allocations, not native sockets or all process memory.
