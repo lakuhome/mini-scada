@@ -23,20 +23,21 @@ class StorageService:
         self._queue: asyncio.Queue[Tag] | None = None
 
         self.filter = deadband
+        self._process_lock = asyncio.Lock()
 
     async def process_tag(self, tag: Tag) -> bool:
         # Use the same BAD snapshot for the archive and the deadband baseline.
         if isinstance(tag.value, float) and not math.isfinite(tag.value):
             tag = replace(tag, value=0.0, quality=Quality.BAD)
 
-        # Проверка Deadband не меняет базовую точку. Она обновляется только
-        # после того, как Database.save_tag завершился без исключения (commit).
-        if not self.filter.would_store(tag):
-            return False
+        # A concurrent caller must check against the last committed sample.
+        async with self._process_lock:
+            if not self.filter.would_store(tag):
+                return False
 
-        await self.database.save_tag(tag)
-        self.filter.mark_stored(tag)
-        return True
+            await self.database.save_tag(tag)
+            self.filter.mark_stored(tag)
+            return True
 
     async def run(self) -> None:
         queue = self.bus.subscribe(replay_current=True)
