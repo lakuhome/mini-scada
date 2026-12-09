@@ -14,7 +14,9 @@ def main():
     check.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
     check.restype = ctypes.c_int
 
-    for delta, threshold, expected in ((4, 5, 0), (5, 5, 1)):
+    max_uint64 = (1 << 64) - 1
+    cases = ((4, 5, 0), (5, 5, 1), (0, max_uint64, 0), (max_uint64, 0, 1))
+    for delta, threshold, expected in cases:
         actual = check(delta, threshold)
         print(f"delta={delta} threshold={threshold} expected={expected} actual={actual}")
         if actual != expected:

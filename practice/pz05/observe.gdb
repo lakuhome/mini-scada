@@ -24,4 +24,5 @@ x/gx $rsp
 x/i *(void **)$rsp
 finish
 p/d $eax
+disable 1
 continue
