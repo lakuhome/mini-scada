@@ -1,9 +1,11 @@
 from src.core.bus import InMemoryBus
-from src.core.models import Tag
+from src.core.models import Quality, Tag
 from src.core.deadband import DeadbandFilter
 from src.storage.database import Database
 import asyncio
 import logging
+import math
+from dataclasses import replace
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +25,10 @@ class StorageService:
         self.filter = deadband
 
     async def process_tag(self, tag: Tag) -> bool:
+        # Use the same BAD snapshot for the archive and the deadband baseline.
+        if isinstance(tag.value, float) and not math.isfinite(tag.value):
+            tag = replace(tag, value=0.0, quality=Quality.BAD)
+
         # Проверка Deadband не меняет базовую точку. Она обновляется только
         # после того, как Database.save_tag завершился без исключения (commit).
         if not self.filter.would_store(tag):
