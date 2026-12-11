@@ -13,10 +13,11 @@ jobs:
           docker build --label org.opencontainers.image.version=1.0.0 --label org.opencontainers.image.revision="$GITHUB_SHA" -t mini-scada-pz05:1.0.0 .
           docker run --rm mini-scada-pz05:1.0.0 python -m src.main --check
           mkdir package
+          cp practice/0302-pz05/scada.env practice/0302-pz05/README.md package/
           docker run --rm mini-scada-pz05:1.0.0 python -m pip freeze > package/requirements.lock
           docker inspect mini-scada-pz05:1.0.0 --format '{{.Id}}' > package/image-id.txt
           docker save mini-scada-pz05:1.0.0 -o package/mini-scada.tar
-          (cd package && sha256sum mini-scada.tar > SHA256SUMS)
+          (cd package && sha256sum mini-scada.tar scada.env requirements.lock > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: mini-scada-pz05-package

@@ -19,6 +19,8 @@ def docker(*args, expected=0):
     )
     if result.returncode != expected:
         raise RuntimeError(f"docker {args}: {result.stdout} {result.stderr}")
+    if expected and "PermissionError" not in result.stderr:
+        raise RuntimeError(f"Expected OS access denial: {result.stderr}")
     return result.stdout.strip()
 
 
@@ -42,7 +44,7 @@ def wait_for(get, expected):
         try:
             if get() == expected:
                 return
-        except (urllib.error.URLError, KeyError, TimeoutError):
+        except (urllib.error.URLError, KeyError, OSError):
             pass
         time.sleep(1)
     raise RuntimeError(f"Timed out waiting for {expected!r}")
@@ -169,8 +171,13 @@ os.chown(config, pwd.getpwnam('daemon').pw_uid, -1)
             check("restored archive SHA256", hashlib.sha256(restored.encode()).hexdigest(),
                   hashlib.sha256(original.encode()).hexdigest())
             docker("start", app)
+            address = url(app, "/api")
             wait_for(lambda: json.loads(request(address + "/health"))["status"], "ok")
             print("health after recovery=ok", flush=True)
+        except Exception:
+            if app in containers:
+                subprocess.run(["docker", "logs", "--tail", "30", app], check=False)
+            raise
         finally:
             for name in reversed(containers):
                 docker("rm", "-f", name)
