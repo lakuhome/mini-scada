@@ -1,0 +1,23 @@
+name: MDK 03.02 PZ05 package
+on:
+  push:
+    branches: [practice/0302-pz05-mardanov]
+  workflow_dispatch:
+jobs:
+  archive-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify archive package
+        run: |
+          docker build --label org.opencontainers.image.version=1.0.0 --label org.opencontainers.image.revision="$GITHUB_SHA" -t mini-scada-pz05:1.0.0 .
+          docker run --rm mini-scada-pz05:1.0.0 python -m src.main --check
+          mkdir package
+          docker run --rm mini-scada-pz05:1.0.0 python -m pip freeze > package/requirements.lock
+          docker inspect mini-scada-pz05:1.0.0 --format '{{.Id}}' > package/image-id.txt
+          docker save mini-scada-pz05:1.0.0 -o package/mini-scada.tar
+          (cd package && sha256sum mini-scada.tar > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mini-scada-pz05-package
+          path: package/
