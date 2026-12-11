@@ -1,0 +1,90 @@
+Python 3.12.3
+revision=a75622b scenario=problem
+stage=after_failed_write rejected=True transaction_open=True visible=[10.0, 20.0] expected_visible=[10]
+stage=final scenario=problem expected=[10, 30] actual=[10.0, 20.0, 30.0] result=FAIL
+revision=a75622b scenario=problem
+sql=BEGIN
+sql=INSERT INTO tag_history
+                    (tag_id, value, timestamp, quality)
+                VALUES ('temperature', 10.0, 1, 'GOOD')
+sql=COMMIT
+sql=CREATE TEMP TRIGGER fail_sample AFTER INSERT ON tag_history
+                WHEN NEW.value = 20
+                BEGIN SELECT RAISE(FAIL, 'controlled write failure'); END
+sql=BEGIN
+sql=INSERT INTO tag_history
+                    (tag_id, value, timestamp, quality)
+                VALUES ('temperature', 20.0, 2, 'GOOD')
+sql=INSERT INTO tag_history
+                    (tag_id, value, timestamp, quality)
+                VALUES ('temperature', 20.0, 2, 'GOOD')
+sql=INSERT INTO tag_history
+                    (tag_id, value, timestamp, quality)
+                VALUES ('temperature', 20.0, 2, 'GOOD')
+sql=SELECT tag_id, value, timestamp, quality
+            FROM tag_history
+            WHERE tag_id = 'temperature'
+
+            ORDER BY timestamp DESC, id DESC
+            LIMIT 100
+stage=after_failed_write rejected=True transaction_open=True visible=[10.0, 20.0] expected_visible=[10]
+sql=INSERT INTO tag_history
+                    (tag_id, value, timestamp, quality)
+                VALUES ('temperature', 30.0, 3, 'GOOD')
+sql=INSERT INTO tag_history
+                    (tag_id, value, timestamp, quality)
+                VALUES ('temperature', 30.0, 3, 'GOOD')
+sql=COMMIT
+sql=SELECT tag_id, value, timestamp, quality
+            FROM tag_history
+            WHERE tag_id = 'temperature'
+
+            ORDER BY timestamp DESC, id DESC
+            LIMIT 100
+stage=final scenario=problem expected=[10, 30] actual=[10.0, 20.0, 30.0] result=FAIL
+revision=a75622b scenario=normal
+stage=final scenario=normal expected=[10, 30] actual=[10.0, 30.0] result=PASS
+revision=825b4cb scenario=problem
+sql=BEGIN
+sql=INSERT INTO tag_history
+                        (tag_id, value, timestamp, quality)
+                    VALUES ('temperature', 10.0, 1, 'GOOD')
+sql=COMMIT
+sql=CREATE TEMP TRIGGER fail_sample AFTER INSERT ON tag_history
+                WHEN NEW.value = 20
+                BEGIN SELECT RAISE(FAIL, 'controlled write failure'); END
+sql=BEGIN
+sql=INSERT INTO tag_history
+                        (tag_id, value, timestamp, quality)
+                    VALUES ('temperature', 20.0, 2, 'GOOD')
+sql=INSERT INTO tag_history
+                        (tag_id, value, timestamp, quality)
+                    VALUES ('temperature', 20.0, 2, 'GOOD')
+sql=INSERT INTO tag_history
+                        (tag_id, value, timestamp, quality)
+                    VALUES ('temperature', 20.0, 2, 'GOOD')
+sql=ROLLBACK
+sql=SELECT tag_id, value, timestamp, quality
+            FROM tag_history
+            WHERE tag_id = 'temperature'
+
+            ORDER BY timestamp DESC, id DESC
+            LIMIT 100
+stage=after_failed_write rejected=True transaction_open=False visible=[10.0] expected_visible=[10]
+sql=BEGIN
+sql=INSERT INTO tag_history
+                        (tag_id, value, timestamp, quality)
+                    VALUES ('temperature', 30.0, 3, 'GOOD')
+sql=INSERT INTO tag_history
+                        (tag_id, value, timestamp, quality)
+                    VALUES ('temperature', 30.0, 3, 'GOOD')
+sql=COMMIT
+sql=SELECT tag_id, value, timestamp, quality
+            FROM tag_history
+            WHERE tag_id = 'temperature'
+
+            ORDER BY timestamp DESC, id DESC
+            LIMIT 100
+stage=final scenario=problem expected=[10, 30] actual=[10.0, 30.0] result=PASS
+revision=825b4cb scenario=normal
+stage=final scenario=normal expected=[10, 30] actual=[10.0, 30.0] result=PASS
