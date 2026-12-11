@@ -25,7 +25,7 @@
     gdb -q -batch -x practice/pz05/observe.gdb --args python3 practice/pz05/ffi_demo.py .pz05-materials/build/debug.so
     gdb -q -batch -x practice/pz05/observe.gdb --args python3 practice/pz05/ffi_demo.py .pz05-materials/build/release.so
 
-Файл reference.S — демонстрационная реализация ассистента. Для личного
+Файл reference.S — демонстрационная реализация. Для личного
 результата Р4 требуется собственная реализация студента с тем же прототипом
 и повторный прогон двух сборок. Python-сценарий вызывает нативную часть только
 в учебном эксперименте.
