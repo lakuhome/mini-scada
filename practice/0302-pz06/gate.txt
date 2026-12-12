@@ -1,0 +1,6 @@
+baseline=825b4cb candidate=568e17f
+mode=base metric=median_s baseline=0.128051 candidate=0.122869 limit=0.175219 acceptance=True regression=PASS
+mode=base metric=peak_mib baseline=24.375000 candidate=24.500000 limit=28.031250 acceptance=True regression=PASS
+mode=load metric=median_s baseline=0.299511 candidate=0.316668 limit=0.368075 acceptance=True regression=PASS
+mode=load metric=peak_mib baseline=24.500000 candidate=24.500000 limit=28.175000 acceptance=True regression=PASS
+equality=PASS; shared runner: repeat and review, no automatic blocking

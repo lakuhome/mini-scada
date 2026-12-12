@@ -1,0 +1,33 @@
+Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+revision=825b4cb python=3.12.3 sqlite=3.45.1
+warmup completed=20 wall_s=0.012764 cpu_s=0.011483
+mode=base repeat=1 workers=1 completed=200 rows_per_call=100 wall_s=0.128051 cpu_s=0.124305 rss_mib=24.375 correct=true
+mode=base repeat=2 workers=1 completed=200 rows_per_call=100 wall_s=0.165863 cpu_s=0.168928 rss_mib=24.375 correct=true
+mode=base repeat=3 workers=1 completed=200 rows_per_call=100 wall_s=0.121829 cpu_s=0.121811 rss_mib=24.375 correct=true
+mode=base repeat=4 workers=1 completed=200 rows_per_call=100 wall_s=0.133448 cpu_s=0.132671 rss_mib=24.375 correct=true
+mode=base repeat=5 workers=1 completed=200 rows_per_call=100 wall_s=0.118695 cpu_s=0.116395 rss_mib=24.375 correct=true
+summary mode=base median_s=0.128051 min_s=0.118695 max_s=0.165863 peak_mib=24.375 wall_limit_s=1.0 rss_limit_mib=100 accepted=True
+mode=load repeat=1 workers=8 completed=400 rows_per_call=100 wall_s=0.299511 cpu_s=0.294462 rss_mib=24.500 correct=true
+mode=load repeat=2 workers=8 completed=400 rows_per_call=100 wall_s=0.293068 cpu_s=0.295522 rss_mib=24.500 correct=true
+mode=load repeat=3 workers=8 completed=400 rows_per_call=100 wall_s=0.325889 cpu_s=0.328319 rss_mib=24.500 correct=true
+mode=load repeat=4 workers=8 completed=400 rows_per_call=100 wall_s=0.257325 cpu_s=0.255344 rss_mib=24.500 correct=true
+mode=load repeat=5 workers=8 completed=400 rows_per_call=100 wall_s=0.306007 cpu_s=0.305396 rss_mib=24.500 correct=true
+summary mode=load median_s=0.299511 min_s=0.257325 max_s=0.325889 peak_mib=24.500 wall_limit_s=3.0 rss_limit_mib=100 accepted=True
+revision=568e17f python=3.12.3 sqlite=3.45.1
+warmup completed=20 wall_s=0.008831 cpu_s=0.008809
+mode=base repeat=1 workers=1 completed=200 rows_per_call=100 wall_s=0.183178 cpu_s=0.148773 rss_mib=24.500 correct=true
+mode=base repeat=2 workers=1 completed=200 rows_per_call=100 wall_s=0.128344 cpu_s=0.129350 rss_mib=24.500 correct=true
+mode=base repeat=3 workers=1 completed=200 rows_per_call=100 wall_s=0.122869 cpu_s=0.124552 rss_mib=24.500 correct=true
+mode=base repeat=4 workers=1 completed=200 rows_per_call=100 wall_s=0.108931 cpu_s=0.110642 rss_mib=24.500 correct=true
+mode=base repeat=5 workers=1 completed=200 rows_per_call=100 wall_s=0.122780 cpu_s=0.114518 rss_mib=24.500 correct=true
+summary mode=base median_s=0.122869 min_s=0.108931 max_s=0.183178 peak_mib=24.500 wall_limit_s=1.0 rss_limit_mib=100 accepted=True
+mode=load repeat=1 workers=8 completed=400 rows_per_call=100 wall_s=0.301519 cpu_s=0.302107 rss_mib=24.500 correct=true
+mode=load repeat=2 workers=8 completed=400 rows_per_call=100 wall_s=0.322320 cpu_s=0.324436 rss_mib=24.500 correct=true
+mode=load repeat=3 workers=8 completed=400 rows_per_call=100 wall_s=0.316668 cpu_s=0.318929 rss_mib=24.500 correct=true
+mode=load repeat=4 workers=8 completed=400 rows_per_call=100 wall_s=0.327995 cpu_s=0.331392 rss_mib=24.500 correct=true
+mode=load repeat=5 workers=8 completed=400 rows_per_call=100 wall_s=0.291820 cpu_s=0.289369 rss_mib=24.500 correct=true
+summary mode=load median_s=0.316668 min_s=0.291820 max_s=0.327995 peak_mib=24.500 wall_limit_s=3.0 rss_limit_mib=100 accepted=True
+stress workers=16 completed=800 wall_s=0.601552 cpu_s=0.610521 correct=true
+stress workers=32 completed=800 wall_s=0.491154 cpu_s=0.485021 correct=true
+stress workers=64 completed=800 wall_s=0.577767 cpu_s=0.568847 correct=true
+recovery workers=1 completed=20 wall_s=0.014161 correct=true
