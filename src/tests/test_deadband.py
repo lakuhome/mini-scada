@@ -104,3 +104,15 @@ def test_tc_db_12_boundary_exact_threshold_negative():
     filter_ = DeadbandFilter(threshold=0.5)
     filter_.should_store(make_tag("TEMP_01", 10.0))
     assert filter_.should_store(make_tag("TEMP_01", 9.50)) is True
+
+
+@pytest.mark.parametrize("threshold", [float("nan"), float("inf"), -float("inf")])
+def test_deadband_rejects_nonfinite_threshold(threshold):
+    with pytest.raises(ValueError):
+        DeadbandFilter(threshold)
+
+
+def test_zero_threshold_keeps_equal_values():
+    gate = DeadbandFilter(0)
+    assert gate.should_store(make_tag())
+    assert gate.should_store(make_tag())
