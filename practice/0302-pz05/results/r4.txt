@@ -1,0 +1,5 @@
+normal: samples=1
+mini-poll 1.0.0 FC03=1 saved=5 status=OK
+invalid: {"samples": 0}
+ERROR stage=config samples=0 expected=1..20
+exit=2 rows_before=15 rows_after=15

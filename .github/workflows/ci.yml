@@ -69,3 +69,21 @@ jobs:
         working-directory: frontend
       - run: npm run test:e2e
         working-directory: frontend
+
+  poll-package:
+    name: Build mini-poll packages
+    needs: [test, polling-analysis]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify both releases
+        run: |
+          image=$(cat practice/0302-pz05/runtime.lock)
+          docker run --rm -v "$PWD:/work" -w /work "$image" sh practice/0302-pz05/verify.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mini-poll-linux-amd64
+          path: |
+            mini-poll-*.tar.gz
+            SHA256SUMS
+          if-no-files-found: error
