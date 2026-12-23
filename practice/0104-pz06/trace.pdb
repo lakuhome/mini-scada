@@ -1,0 +1,12 @@
+b src/da/polling_engine.py:82
+c
+p request_bytes.hex(), mbap_bytes.hex()
+n
+p dict(request=self.transaction_id, reply=tx_id)
+p self.bus.get("Boiler_Temp_01").quality.value
+b src/da/polling_engine.py:103
+c
+p tag.id, tag.value, tag.quality.value
+n
+p self.bus.get(tag_id).quality.value
+q

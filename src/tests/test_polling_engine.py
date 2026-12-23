@@ -269,3 +269,29 @@ async def test_failure_marks_bad_then_reconnects_and_recovers(failure):
         server.close()
         await server.wait_closed()
         await asyncio.gather(*handlers, return_exceptions=True)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("tx,decision", [(1, "continue"), (2, "reject")])
+async def test_mbap_diagnostic_matches_bus_update(caplog, tx, decision):
+    engine = PollingEngine()
+    before = engine.bus.get_all()
+    reader = asyncio.StreamReader()
+    reader.feed_data(struct.pack(">HHHBBB5H", tx, 0, 13, 1, 3, 10, 750, 120, 1, 0, 800))
+    reader.feed_eof()
+    writer = MagicMock(drain=AsyncMock())
+
+    with caplog.at_level("DEBUG", logger="PollingEngine"):
+        if tx == 1:
+            await engine._read_registers(writer, reader)
+            tag = engine.bus.get("Boiler_Temp_01")
+            assert (tag.value, tag.quality) == (750, "GOOD")
+        else:
+            with pytest.raises(ModbusResponseError):
+                await engine._read_registers(writer, reader)
+            assert engine.bus.get_all() == before
+
+    messages = [m for m in caplog.messages if m.startswith("stage=mbap_ids ")]
+    assert messages == [
+        f"stage=mbap_ids expected_tx=1 received_tx={tx} protocol=0 unit=1 decision={decision}"
+    ]

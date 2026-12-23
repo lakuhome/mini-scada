@@ -84,7 +84,13 @@ class PollingEngine:
             await writer.drain()
             header = await reader.readexactly(7)
             tx_id, protocol_id, length, unit_id = struct.unpack(">HHHB", header)
-            if tx_id != self.transaction_id or protocol_id != 0 or unit_id != 1:
+            ids_match = tx_id == self.transaction_id and protocol_id == 0 and unit_id == 1
+            logger.debug(
+                "stage=mbap_ids expected_tx=%d received_tx=%d protocol=%d unit=%d decision=%s",
+                self.transaction_id, tx_id, protocol_id, unit_id,
+                "continue" if ids_match else "reject",
+            )
+            if not ids_match:
                 raise ModbusResponseError("Invalid Modbus transaction, protocol or unit ID")
             if not 3 <= length <= 253:
                 raise ModbusResponseError("Invalid Modbus response length")
