@@ -1,0 +1,286 @@
+{
+  "version": "568e17f",
+  "mode": "load",
+  "argv": [
+    "bench.py",
+    "568e17f",
+    "load"
+  ],
+  "python": "3.12.16 (main, Dec 19 2026, 03:02:40) [GCC 14.2.0]",
+  "kernel": "6.6.87.2-microsoft-standard-WSL2",
+  "start": "2026-12-23T18:46:39.054950+00:00",
+  "cpu": "200000 100000",
+  "memory": "1073741824",
+  "rows": [
+    {
+      "step": "warmup",
+      "delay_ms": 200,
+      "complete": 1,
+      "error": null,
+      "valid": true,
+      "time_ns": 201446174,
+      "period_ns": null,
+      "gap_ns": 1712110,
+      "beats": 160,
+      "peak_kib": 22144,
+      "tags": [
+        [
+          "Boiler_Temp_01",
+          750,
+          "GOOD",
+          1798051599.5232244
+        ],
+        [
+          "System_Pressure_01",
+          210,
+          "GOOD",
+          1798051599.5232964
+        ],
+        [
+          "Pump_01_Status",
+          1,
+          "GOOD",
+          1798051599.523409
+        ],
+        [
+          "Alarm_Code_01",
+          0,
+          "GOOD",
+          1798051599.5234547
+        ],
+        [
+          "Temp_Setpoint_01",
+          800,
+          "GOOD",
+          1798051599.5235085
+        ]
+      ],
+      "log": []
+    },
+    {
+      "step": "1",
+      "delay_ms": 200,
+      "complete": 1,
+      "error": null,
+      "valid": true,
+      "time_ns": 201459635,
+      "period_ns": 1203304249,
+      "gap_ns": 1668038,
+      "beats": 157,
+      "peak_kib": 22144,
+      "tags": [
+        [
+          "Boiler_Temp_01",
+          750,
+          "GOOD",
+          1798051600.7266526
+        ],
+        [
+          "System_Pressure_01",
+          210,
+          "GOOD",
+          1798051600.7267144
+        ],
+        [
+          "Pump_01_Status",
+          1,
+          "GOOD",
+          1798051600.7267568
+        ],
+        [
+          "Alarm_Code_01",
+          0,
+          "GOOD",
+          1798051600.7267962
+        ],
+        [
+          "Temp_Setpoint_01",
+          800,
+          "GOOD",
+          1798051600.7268348
+        ]
+      ],
+      "log": []
+    },
+    {
+      "step": "2",
+      "delay_ms": 200,
+      "complete": 1,
+      "error": null,
+      "valid": true,
+      "time_ns": 202615083,
+      "period_ns": 1204343102,
+      "gap_ns": 2039572,
+      "beats": 161,
+      "peak_kib": 22144,
+      "tags": [
+        [
+          "Boiler_Temp_01",
+          750,
+          "GOOD",
+          1798051601.9308755
+        ],
+        [
+          "System_Pressure_01",
+          210,
+          "GOOD",
+          1798051601.9310215
+        ],
+        [
+          "Pump_01_Status",
+          1,
+          "GOOD",
+          1798051601.9310646
+        ],
+        [
+          "Alarm_Code_01",
+          0,
+          "GOOD",
+          1798051601.9311037
+        ],
+        [
+          "Temp_Setpoint_01",
+          800,
+          "GOOD",
+          1798051601.9311419
+        ]
+      ],
+      "log": []
+    },
+    {
+      "step": "3",
+      "delay_ms": 200,
+      "complete": 1,
+      "error": null,
+      "valid": true,
+      "time_ns": 201430324,
+      "period_ns": 1203006961,
+      "gap_ns": 1777587,
+      "beats": 163,
+      "peak_kib": 22144,
+      "tags": [
+        [
+          "Boiler_Temp_01",
+          750,
+          "GOOD",
+          1798051603.1338387
+        ],
+        [
+          "System_Pressure_01",
+          210,
+          "GOOD",
+          1798051603.1339293
+        ],
+        [
+          "Pump_01_Status",
+          1,
+          "GOOD",
+          1798051603.1339934
+        ],
+        [
+          "Alarm_Code_01",
+          0,
+          "GOOD",
+          1798051603.1340585
+        ],
+        [
+          "Temp_Setpoint_01",
+          800,
+          "GOOD",
+          1798051603.1341212
+        ]
+      ],
+      "log": []
+    },
+    {
+      "step": "4",
+      "delay_ms": 200,
+      "complete": 1,
+      "error": null,
+      "valid": true,
+      "time_ns": 202647615,
+      "period_ns": 1204584350,
+      "gap_ns": 1638388,
+      "beats": 164,
+      "peak_kib": 22144,
+      "tags": [
+        [
+          "Boiler_Temp_01",
+          750,
+          "GOOD",
+          1798051604.3383772
+        ],
+        [
+          "System_Pressure_01",
+          210,
+          "GOOD",
+          1798051604.338458
+        ],
+        [
+          "Pump_01_Status",
+          1,
+          "GOOD",
+          1798051604.33859
+        ],
+        [
+          "Alarm_Code_01",
+          0,
+          "GOOD",
+          1798051604.3386672
+        ],
+        [
+          "Temp_Setpoint_01",
+          800,
+          "GOOD",
+          1798051604.338722
+        ]
+      ],
+      "log": []
+    },
+    {
+      "step": "5",
+      "delay_ms": 200,
+      "complete": 1,
+      "error": null,
+      "valid": true,
+      "time_ns": 201695252,
+      "period_ns": 1203332459,
+      "gap_ns": 1654591,
+      "beats": 164,
+      "peak_kib": 22144,
+      "tags": [
+        [
+          "Boiler_Temp_01",
+          750,
+          "GOOD",
+          1798051605.541928
+        ],
+        [
+          "System_Pressure_01",
+          210,
+          "GOOD",
+          1798051605.5419872
+        ],
+        [
+          "Pump_01_Status",
+          1,
+          "GOOD",
+          1798051605.542029
+        ],
+        [
+          "Alarm_Code_01",
+          0,
+          "GOOD",
+          1798051605.5420678
+        ],
+        [
+          "Temp_Setpoint_01",
+          800,
+          "GOOD",
+          1798051605.5421066
+        ]
+      ],
+      "log": []
+    }
+  ]
+}
