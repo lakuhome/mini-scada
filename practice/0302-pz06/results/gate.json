@@ -1,0 +1,39 @@
+{
+  "base": "568e17f",
+  "candidate": "92c5f5b",
+  "delay_ms": 200,
+  "acceptance": {
+    "period_ns": {
+      "peak": 1203489442,
+      "limit": 1000000000,
+      "passed": false
+    },
+    "gap_ns": {
+      "peak": 1920086,
+      "limit": 5000000,
+      "passed": true
+    },
+    "time_ns": {
+      "peak": 202200840,
+      "limit": 2000000000,
+      "passed": true
+    },
+    "peak_kib": {
+      "peak": 21120,
+      "limit": 65536,
+      "passed": true
+    }
+  },
+  "medians_ns": [
+    201695252,
+    201505056
+  ],
+  "spans_ns": [
+    1217291,
+    911688
+  ],
+  "limit_ns": 206695252,
+  "delta_ns": -190196,
+  "regression": "PASS",
+  "blocking": false
+}
