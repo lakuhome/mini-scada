@@ -1,0 +1,12 @@
+=== /tmp/92c5f5b ===
++ python replay.py 1 --debug
+DEBUG stage=mbap_ids expected_tx=1 received_tx=1 protocol=0 unit=1 decision=continue
+DEBUG Received complete FC03 response TX=1: 5 registers
+FC03 request=1 reply=1 result=accept
+Boiler_Temp_01=750 quality=GOOD
+PASS
++ python replay.py 2 --debug
+DEBUG stage=mbap_ids expected_tx=1 received_tx=2 protocol=0 unit=1 decision=reject
+FC03 request=1 reply=2 result=reject
+Boiler_Temp_01=0.0 quality=BAD
+PASS

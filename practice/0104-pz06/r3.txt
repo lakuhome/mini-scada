@@ -1,0 +1,20 @@
+=== 44e33d3 ===
++ python replay.py 2
+INFO Received values from PLC: (750, 120, 1, 0, 800)
+FC03 request=1 reply=2 result=accept
+Boiler_Temp_01=750 quality=GOOD
+FAIL
++ python replay.py 1
+INFO Received values from PLC: (750, 120, 1, 0, 800)
+FC03 request=1 reply=1 result=accept
+Boiler_Temp_01=750 quality=GOOD
+PASS
+=== 83ece71 ===
++ python replay.py 2
+FC03 request=1 reply=2 result=reject
+Boiler_Temp_01=0.0 quality=BAD
+PASS
++ python replay.py 1
+FC03 request=1 reply=1 result=accept
+Boiler_Temp_01=750 quality=GOOD
+PASS
