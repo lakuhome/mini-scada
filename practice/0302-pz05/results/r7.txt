@@ -1,0 +1,8 @@
+sqlite3 .backup: rows=50
+mini-poll 1.1.0 FC03=3 saved=15 tags=5 status=OK
+after change: rows=65
+sqlite3 .restore: rows=50
+cmp original.sql restored.sql: identical
+214dac4b71e8a04927646a1f4ef3eec625a77f732bef9b7eaa70ac819a81b24e  original.sql
+214dac4b71e8a04927646a1f4ef3eec625a77f732bef9b7eaa70ac819a81b24e  restored.sql
+PRAGMA integrity_check: ok

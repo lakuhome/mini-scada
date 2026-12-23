@@ -1,0 +1,9 @@
+mini-poll 1.0.0
+Install mini-poll-1.1.0.tar.gz
+mini-poll 1.1.0
+640 scada-ops:scada-svc /etc/mini-poll.json
+700 scada-svc:scada-svc /var/lib/mini-poll
+config unchanged: {"samples": 3}
+rows before=35 after install=35
+mini-poll 1.1.0 FC03=3 saved=15 tags=5 status=OK
+rows after launch=50

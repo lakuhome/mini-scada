@@ -1,0 +1,6 @@
+scada-ops: {"samples": 1}
+mini-poll 1.0.0 FC03=1 saved=5 status=OK
+sqlite3: before=15 after=20 added=5
+scada-ops: {"samples": 3}
+mini-poll 1.0.0 FC03=3 saved=15 status=OK
+sqlite3: before=20 after=35 added=15

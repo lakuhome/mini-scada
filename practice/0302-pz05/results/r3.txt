@@ -1,0 +1,12 @@
+Account: scada-svc
+read config and append readings:
+{"samples": 1}
+mini-poll 1.0.0 FC03=1 saved=5 status=OK
+open config for writing:
+sh: 1: cannot create /etc/mini-poll.json: Permission denied
+Account: scada-ops
+write config and read it back:
+{"samples": 1}
+read history:
+head: cannot open '/var/lib/mini-poll/history.db' for reading: Permission denied
+PASS: 2 allowed, 2 denied
