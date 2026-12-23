@@ -1,0 +1,20 @@
++ python -m pdb replay.py 2
+> /lab/repo/practice/0104-pz06/replay.py(1)<module>()
+-> """Replay one FC03 response in memory against the source tree on PYTHONPATH."""
+(Pdb) Breakpoint 1 at /tmp/44e33d3/src/da/polling_engine.py:82
+(Pdb) > /tmp/44e33d3/src/da/polling_engine.py(82)_read_registers()
+-> tx_id, proto_id, resp_len, resp_unit_id = struct.unpack('>HHHB', mbap_bytes)
+(Pdb) ('000100000006010300000005', '00020000000d01')
+(Pdb) > /tmp/44e33d3/src/da/polling_engine.py(84)_read_registers()
+-> pdu_bytes = await reader.readexactly(resp_len - 1)
+(Pdb) {'request': 1, 'reply': 2}
+(Pdb) 'BAD'
+(Pdb) Breakpoint 2 at /tmp/44e33d3/src/da/polling_engine.py:103
+(Pdb) INFO Received values from PLC: (750, 120, 1, 0, 800)
+> /tmp/44e33d3/src/da/polling_engine.py(103)_read_registers()
+-> self.bus.publish(tag)
+(Pdb) ('Boiler_Temp_01', 750, 'GOOD')
+(Pdb) > /tmp/44e33d3/src/da/polling_engine.py(104)_read_registers()
+-> logger.debug(f"Updated Tag {tag.id} = {tag.value} [{tag.quality}]")
+(Pdb) 'GOOD'
+(Pdb)
