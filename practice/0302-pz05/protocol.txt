@@ -1,0 +1,25 @@
+clean environment=mdk0302-pz05-596042a8; new containers, network, volumes
+compatibility before installation: static HTTP server http://127.0.0.1:57255/ status=200
+health=ok image=sha256:7d6b8338086d9473fb5474a19cb2aa58aa69d55e4b67523b4015895f5d62fc06 url=http://127.0.0.1:57261/api
+same static server and port after installation: expected=True actual=True
+compatibility after installation: static=http://127.0.0.1:57255/ scada=http://127.0.0.1:57261/api
+access user=daemon action=read config exit=0
+access user=daemon action=read archive exit=1
+access user=nobody action=read archive exit=0
+access user=nobody action=modify config exit=1
+expected outage: PLC polling failed; tags BAD; recovery GOOD
+2026-12-11 12:29:28,637 [ERROR] [PollingEngine] PLC polling failed; retrying in 3.0 seconds
+2026-12-11 12:29:28,641 [WARNING] [PollingEngine] All tags set to quality: BAD due to communication failure (FR-01.1).
+PLC diagnostic: expected=True actual=True
+PLC recovered: GOOD
+original catalog max: expected=90 actual=90.0
+expected configured catalog max=85
+health=ok image=sha256:7d6b8338086d9473fb5474a19cb2aa58aa69d55e4b67523b4015895f5d62fc06 url=http://127.0.0.1:57282/api
+configured catalog max: expected=85 actual=85.0
+health=ok image=sha256:ac0cd82a261fc6ed1a78ea9bcfed3ce265a9527c1ca525acaaa7cb4166e6f40b url=http://127.0.0.1:57294/api
+updated version label: expected='1.0.1' actual='1.0.1'
+configuration SHA256: expected='3c18e29855a59b5f2d72b9a67288dd9e37f4d3fab8f5ddbbd2e61a46bd86816d' actual='3c18e29855a59b5f2d72b9a67288dd9e37f4d3fab8f5ddbbd2e61a46bd86816d'
+catalog max after update: expected=85 actual=85.0
+archive after controlled deletion: expected='[]' actual='[]'
+restored archive SHA256: expected='ee1f05ec1decd99458623f37ef2130ec8b47eeb5d9b206f13498d3905498c280' actual='ee1f05ec1decd99458623f37ef2130ec8b47eeb5d9b206f13498d3905498c280'
+health after recovery=ok
